@@ -1,0 +1,66 @@
+:root{color-scheme:light dark;--r:32px;
+--paper:light-dark(#fff,#1c2333);--rule:light-dark(#d3e1f1,#2b3850);--margin:light-dark(#ef8494,#8c4353);
+--ink:light-dark(#1a2140,#edf0f8);--mute:light-dark(#56607f,#a5b0ca);--cover:light-dark(#24569b,#15305a);--deep:light-dark(#173f78,#0d2141);--key:light-dark(#24569b,#93b9f2)}
+body[data-s=a]{--cover:light-dark(#9c2f4d,#541a2b);--deep:light-dark(#771f38,#3a101c);--key:light-dark(#9c2f4d,#f0a0b4)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{background:var(--cover)}
+body{margin:0 auto;padding:20px max(16px,4vw) 32px;background:var(--cover);color:#fff;font:17px/1.5 Onest,system-ui,sans-serif;min-height:100vh;max-width:920px;overflow-wrap:break-word}
+html:has(body[data-s=a]){background:light-dark(#9c2f4d,#541a2b)}html:has(body[data-s=m]){background:light-dark(#24569b,#15305a)}
+h1,h2,p{margin:0}h1{font-size:22px;font-weight:800;line-height:1.2}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid #ffd84d;outline-offset:3px}
+.vh{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+header{display:grid;gap:14px;margin-bottom:20px}
+.seg{display:flex;background:var(--deep);border-radius:10px;padding:4px}
+.seg button{flex:1;min-height:44px;padding:6px 10px;border-radius:7px;font-weight:500;line-height:1.2}
+.seg button[aria-pressed=true]{background:#fff;color:#1a2140;font-weight:700}
+.tabs{background:none;padding:0;border-bottom:2px solid #ffffff55;border-radius:0;gap:4px}
+.tabs button{border-radius:0;border-bottom:4px solid transparent;margin-bottom:-2px}
+.tabs button[aria-pressed=true]{background:none;color:#fff;border-color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.pick{flex:1 1 260px}
+select,input[type=search]{width:100%;height:44px;border-radius:8px;border:0;background:var(--paper);color:var(--ink);padding:0 12px}
+option{background:var(--paper);color:var(--ink)}
+.line{min-height:44px;padding:8px 14px;border:1.5px solid #ffffff88;border-radius:8px;font-weight:500}
+.line:hover{border-color:#fff}.line[aria-pressed=true]{background:#fff;color:#1a2140}
+.prog{display:grid;gap:6px;margin-bottom:16px;font-variant-numeric:tabular-nums}
+.track{height:6px;border-radius:3px;background:var(--deep);overflow:hidden}.track i{display:block;height:100%;width:0;background:#fff;transition:width .3s}
+/* Дәптер беті: әдістеме – тор көз, жазылым – жолақ */
+.paper,.face{color:var(--ink);background-color:var(--paper);border-radius:4px;text-align:start}
+[data-s=m] :is(.face,.doneb){background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);background-size:16px 16px}
+[data-s=a] :is(.face,.doneb){background-image:linear-gradient(90deg,transparent 43px,var(--margin) 43px,var(--margin) 45px,transparent 45px),linear-gradient(var(--rule) 1px,transparent 1px);background-size:100% 100%,100% 32px}
+#card{display:block;width:100%;padding:0;background:none;perspective:1600px}
+.in{display:grid;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.3,.7,.3,1)}
+.flipped .in{transform:rotateX(180deg)}.snap .in{transition:none}
+.face{grid-area:1/1;backface-visibility:hidden;display:flex;flex-direction:column;min-height:384px;padding:32px 32px 32px 48px;line-height:var(--r);box-shadow:0 10px 0 -4px var(--deep)}
+[data-s=a] .face,[data-s=a] .doneb{padding-left:60px}
+.back{transform:rotateX(180deg)}
+.no{color:var(--key);font-weight:700}.q{font-size:27px;font-weight:800;line-height:var(--r);text-wrap:balance}
+.tip{margin-top:auto;color:var(--mute);font-size:16px}
+.q2{color:var(--key);font-weight:700;font-size:16px;margin-bottom:var(--r)}
+.a{font-size:20px}.a i{font-style:normal;font-weight:700}
+.acts{display:flex;gap:10px;margin:22px 0 12px}
+.acts button{flex:1;min-height:58px;border-radius:10px;font-weight:700;font-size:18px}
+.yes-b{background:#ffd84d;color:#1a2140}.no-b{background:var(--deep);color:#fff}
+#card:not(.flipped)+.acts :is(#bad,#good),.flipped+.acts #flip{display:none}
+.back-b{border-color:transparent;padding-inline:0;text-decoration:underline;text-underline-offset:4px}.back-b:disabled{opacity:0}
+.keys{font-size:15px;color:#ffffffd9}@media(hover:none){.keys{display:none}}
+.doneb{padding:48px 32px;line-height:32px;min-height:320px}.doneb h2{font-size:27px;line-height:32px;margin-bottom:32px}.doneb p{margin-bottom:32px}
+.ink-b{background:#1a2140;color:#fff;border-radius:8px;min-height:48px;padding:8px 18px;font-weight:700}
+.sheet{padding:8px clamp(16px,4vw,36px) 32px;margin-bottom:18px}
+.sheet h2{font-size:21px;font-weight:800;line-height:1.25;color:var(--key);margin:28px 0 8px}
+.it{display:grid;grid-template-columns:26px minmax(0,1fr);gap:4px 14px;padding:14px 0;border-top:1px solid var(--rule)}
+.it input{width:24px;height:24px;margin:1px 0 0;accent-color:var(--key);cursor:pointer}
+.it label{font-weight:700;cursor:pointer;line-height:1.35}.it .ans{grid-column:2;max-width:68ch}.ans i{font-style:normal;font-weight:500}
+.it.on :is(label,.ans){color:var(--mute)}.it.on label{font-weight:500}
+.show{grid-column:2;justify-self:start;min-height:40px;padding:4px 14px;border:1.5px dashed var(--mute);border-radius:8px;color:var(--mute)}
+#text>p{margin:0 0 12px;max-width:70ch}#text .note{color:var(--mute);font-size:16px}
+#text .say{display:block;width:100%;text-align:start;border-left:4px solid var(--key);padding:4px 0 4px 16px;margin:0 0 14px;font-size:18px;line-height:1.6;max-width:70ch}
+.blur .say{cursor:pointer}#text ul{padding-left:20px;margin:0 0 12px}#text li{margin-bottom:8px}
+.tw{overflow-x:auto;margin-bottom:14px}table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:start;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--rule)}td:first-child{width:34%;font-weight:500}
+.none{padding:28px 0;color:var(--mute)}footer{margin-top:28px;font-size:15px}
+@media(max-width:560px){header{gap:10px;margin-bottom:14px}body{padding-top:14px}.seg button{font-size:15px;padding-inline:6px}
+.face{padding:32px 20px 32px 20px;min-height:352px}[data-s=a] .face,[data-s=a] .doneb{padding-left:56px}.q{font-size:23px}.a{font-size:18px}
+#cards .pick{flex:1 1 0}table,tbody,tr,td,th{display:block}td:first-child{width:auto;font-weight:700;border:0;padding-bottom:0}th{display:none}}
+@media(prefers-reduced-motion:reduce){.in,.track i{transition:none}}

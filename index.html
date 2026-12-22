@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Емтихан карточкалары</title>
+<meta name="description" content="Математиканы оқыту әдістемесі мен академиялық жазылым емтиханына дайындық: карточкалар, чек-лист, әмбебап жауап.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='5' fill='%2324569b'/><path d='M8 16l6 6 11-13' fill='none' stroke='white' stroke-width='4'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Емтихан карточкалары</h1>
+  <div class="seg" id="subj" role="group" aria-label="Пән"></div>
+  <nav class="seg tabs" id="tabs" aria-label="Бөлім">
+    <button data-v="cards">Карточка</button><button data-v="list">Чек-лист</button><button data-v="uni">Әмбебап жауап</button>
+  </nav>
+</header>
+<main>
+  <section id="cards">
+    <div class="bar">
+      <label class="pick"><span class="vh">Тақырып</span><select id="topic"></select></label>
+      <button class="line" id="mix" aria-pressed="false">Араластыр</button>
+    </div>
+    <div class="prog"><p id="count" aria-live="polite"></p><div class="track"><i id="fill"></i></div></div>
+    <div id="play">
+      <button id="card" class="paper"><span class="in">
+        <span class="face front"><span class="no" id="no"></span><span class="q" id="q"></span><span class="tip">Алдымен дауыстап айт, сосын аудар</span></span>
+        <span class="face back"><span class="q2" id="q2"></span><span class="a" id="a"></span></span>
+      </span></button>
+      <div class="acts">
+        <button class="no-b" id="bad">Білмеймін</button><button class="yes-b" id="good">Білемін</button>
+        <button class="yes-b wide" id="flip">Жауабын көрсет</button>
+      </div>
+      <button class="line back-b" id="undo">Алдыңғы карточкаға қайт</button>
+      <p class="keys">Пернетақта: бос орын – аудару, ← білмеймін, → білемін</p>
+    </div>
+    <div id="done" class="paper doneb" hidden><h2 id="dt"></h2><p id="dp"></p><button class="ink-b" id="again">Осы тақырыпты қайталау</button></div>
+  </section>
+  <section id="list" hidden>
+    <div class="bar">
+      <label class="pick"><span class="vh">Іздеу</span><input id="find" type="search" placeholder="Іздеу: тезис, Пойа, сағат…"></label>
+      <button class="line" id="hide" aria-pressed="false">Жауапты жасыр</button>
+      <button class="line" id="left" aria-pressed="false">Тек қалғаны</button>
+    </div>
+    <div class="prog"><p id="lcount"></p><div class="track"><i id="lfill"></i></div></div>
+    <div id="items" class="paper sheet"></div>
+    <button class="line" id="reset">Осы пәннің белгілерін өшіру</button>
+  </section>
+  <section id="uni" hidden>
+    <div class="bar"><button class="line" id="blur" aria-pressed="false">Бірінші әріптерін ғана қалдыр</button></div>
+    <div id="text" class="paper sheet"></div>
+  </section>
+</main>
+<footer>BY AJleke</footer>
+<script src="data.js"></script><script src="app.js"></script>
+</body>
+</html>
