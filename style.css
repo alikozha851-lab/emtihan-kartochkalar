@@ -2,10 +2,12 @@
 --paper:light-dark(#fff,#1c2333);--rule:light-dark(#d3e1f1,#2b3850);--margin:light-dark(#ef8494,#8c4353);
 --ink:light-dark(#1a2140,#edf0f8);--mute:light-dark(#56607f,#a5b0ca);--cover:light-dark(#24569b,#15305a);--deep:light-dark(#173f78,#0d2141);--key:light-dark(#24569b,#93b9f2)}
 body[data-s=a]{--cover:light-dark(#9c2f4d,#541a2b);--deep:light-dark(#771f38,#3a101c);--key:light-dark(#9c2f4d,#f0a0b4)}
+body[data-s=t]{--cover:light-dark(#1f6a4a,#123c2b);--deep:light-dark(#144d35,#0b281c);--key:light-dark(#1f6a4a,#8fd3b2)}
+body[data-s=b]{--cover:light-dark(#87500f,#4a2d0b);--deep:light-dark(#653a07,#301c05);--key:light-dark(#87500f,#ecbd80)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{background:var(--cover)}
 body{margin:0 auto;padding:20px max(16px,4vw) 32px;background:var(--cover);color:#fff;font:17px/1.5 Onest,system-ui,sans-serif;min-height:100vh;max-width:920px;overflow-wrap:break-word}
-html:has(body[data-s=a]){background:light-dark(#9c2f4d,#541a2b)}html:has(body[data-s=m]){background:light-dark(#24569b,#15305a)}
+html:has(body[data-s=a]){background:light-dark(#9c2f4d,#541a2b)}html:has(body[data-s=t]){background:light-dark(#1f6a4a,#123c2b)}html:has(body[data-s=b]){background:light-dark(#87500f,#4a2d0b)}html:has(body[data-s=m]){background:light-dark(#24569b,#15305a)}
 h1,h2,p{margin:0}h1{font-size:22px;font-weight:800;line-height:1.2}
 button,select,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
 :focus-visible{outline:3px solid #ffd84d;outline-offset:3px}
@@ -27,13 +29,13 @@ option{background:var(--paper);color:var(--ink)}
 .track{height:6px;border-radius:3px;background:var(--deep);overflow:hidden}.track i{display:block;height:100%;width:0;background:#fff;transition:width .3s}
 /* Дәптер беті: әдістеме – тор көз, жазылым – жолақ */
 .paper,.face{color:var(--ink);background-color:var(--paper);border-radius:4px;text-align:start}
-[data-s=m] :is(.face,.doneb){background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);background-size:16px 16px}
-[data-s=a] :is(.face,.doneb){background-image:linear-gradient(90deg,transparent 43px,var(--margin) 43px,var(--margin) 45px,transparent 45px),linear-gradient(var(--rule) 1px,transparent 1px);background-size:100% 100%,100% 32px}
+:is([data-s=m],[data-s=t]) :is(.face,.doneb){background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);background-size:16px 16px}
+:is([data-s=a],[data-s=b]) :is(.face,.doneb){background-image:linear-gradient(90deg,transparent 43px,var(--margin) 43px,var(--margin) 45px,transparent 45px),linear-gradient(var(--rule) 1px,transparent 1px);background-size:100% 100%,100% 32px}
 #card{display:block;width:100%;padding:0;background:none;perspective:1600px}
 .in{display:grid;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.3,.7,.3,1)}
 .flipped .in{transform:rotateX(180deg)}.snap .in{transition:none}
 .face{grid-area:1/1;backface-visibility:hidden;display:flex;flex-direction:column;min-height:384px;padding:32px 32px 32px 48px;line-height:var(--r);box-shadow:0 10px 0 -4px var(--deep)}
-[data-s=a] .face,[data-s=a] .doneb{padding-left:60px}
+:is([data-s=a],[data-s=b]) :is(.face,.doneb){padding-left:60px}
 .back{transform:rotateX(180deg)}
 .no{color:var(--key);font-weight:700}.q{font-size:27px;font-weight:800;line-height:var(--r);text-wrap:balance}
 .tip{margin-top:auto;color:var(--mute);font-size:16px}
@@ -61,10 +63,12 @@ option{background:var(--paper);color:var(--ink)}
 th,td{text-align:start;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--rule)}td:first-child{width:34%;font-weight:500}
 .none{padding:28px 0;color:var(--mute)}footer{margin-top:28px;font-size:15px}
 @media(max-width:560px){header{gap:10px;margin-bottom:14px}body{padding-top:14px}.seg button{font-size:15px;padding-inline:6px}
-.face{padding:32px 20px 32px 20px;min-height:352px}[data-s=a] .face,[data-s=a] .doneb{padding-left:56px}.q{font-size:23px}.a{font-size:18px}
+.face{padding:32px 20px 32px 20px;min-height:352px}:is([data-s=a],[data-s=b]) :is(.face,.doneb){padding-left:56px}.q{font-size:23px}.a{font-size:18px}
 #cards .pick{flex:1 1 0}table,tbody,tr,td,th{display:block}td:first-child{width:auto;font-weight:700;border:0;padding-bottom:0}th{display:none}}
 @media(prefers-reduced-motion:reduce){.in,.track i{transition:none}}
 .vars{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 .vars button,.sets button{min-height:44px;padding:6px 14px;border:1.5px solid var(--rule);border-radius:8px;font-weight:500;font-size:16px;line-height:1.25;text-align:start}
 .sets{margin:18px 0 0}.sets p{font-weight:700;margin-bottom:8px}.sets div{display:flex;gap:8px}.sets button{flex:1;max-width:84px;text-align:center;font-weight:700;font-size:18px}
 :is(.vars,.sets) button:hover{border-color:var(--key)}:is(.vars,.sets) button[aria-pressed=true]{background:var(--key);border-color:var(--key);color:var(--paper);font-weight:700}
+#subj{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}@media(max-width:760px){#subj{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.face{min-height:288px}.acts{position:sticky;bottom:0;z-index:1;margin:12px 0 6px;padding:10px 0;background:var(--cover)}}
