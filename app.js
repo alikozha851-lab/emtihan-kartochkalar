@@ -36,12 +36,19 @@ function list(){
 function lprog(){const a=all(),k=nk(a);$('lcount').textContent=`Білемін: ${k} / ${a.length}`;$('lfill').style.width=100*k/a.length+'%'}
 
 const mask=s=>s.replace(/<[^>]*>|&\w+;|[\p{L}]+/gu,m=>/^[<&]/.test(m)?m:m[0]+'\u2009'+'.'.repeat(Math.min(m.length-1,6)));
+// Таңдалған нұсқалар: пән → [басталуы, анықтамасы, ортасы, мысалы, аяқталуы]
+const picks=()=>{S.pick??={};return S.pick[cur().k]??=[0,0,0,0,0]};
+const say=(x,b)=>b?`<button class="say" data-x="${encodeURIComponent(x)}">${mask(x)}</button>`:`<div class="say">${x}</div>`;
 function uni(){
+  const pk=picks(),same=[0,2,3,4].every(i=>pk[i]===pk[0])?pk[0]:-1;let vi=0;
   const b=$('blur').ariaPressed==='true';let h='',ul=false;$('text').classList.toggle('blur',b);
   for(const [t,x] of cur().uni){
     if(ul&&t!=='l'){h+='</ul>';ul=false}
     if(t==='h')h+=`<h2>${x}</h2>`;else if(t==='q')h+=`<p class="note">${x}</p>`;else if(t==='p')h+=`<p>${x}</p>`;
-    else if(t==='s')h+=b?`<button class="say" data-x="${encodeURIComponent(x)}">${mask(x)}</button>`:`<div class="say">${x}</div>`;
+    else if(t==='s')h+=say(x,b);
+    else if(t==='v'){
+      if(!vi)h+=`<div class="sets"><p id="setl">Дайын жауап</p><div role="group" aria-labelledby="setl">${[0,1,2,3,4].map(i=>`<button data-set="${i}" aria-pressed="${i===same}">${i+1}</button>`).join('')}</div></div>`;
+      const j=vi++,[ti,no,vs]=x;h+=`<h2>${ti}</h2><p class="note">${no}</p><div class="vars" role="group" aria-label="${ti}">${vs.map((v,i)=>`<button data-j="${j}" data-i="${i}" aria-pressed="${i===pk[j]}">${i+1}. ${v[0]}</button>`).join('')}</div>`+vs[pk[j]][1].map(p=>say(p,b)).join('')}
     else if(t==='l'){if(!ul){h+='<ul>';ul=true}h+=`<li>${x}</li>`}
     else h+='<div class="tw"><table>'+x.map((r,i)=>'<tr>'+r.map(c=>i?`<td>${c}</td>`:`<th>${c}</th>`).join('')+'</tr>').join('')+'</table></div>'}
   $('text').innerHTML=h+(ul?'</ul>':'')}
@@ -65,6 +72,9 @@ for(const [id,fn] of [['hide',list],['left',list],['blur',uni]])$(id).onclick=()
 $('items').onclick=e=>{if(e.target.matches('.show')){e.target.nextElementSibling.hidden=false;e.target.remove()}};
 $('items').onchange=e=>{const id=e.target.dataset.id;if(!id)return;e.target.checked?known.add(id):known.delete(id);e.target.closest('.it').classList.toggle('on',e.target.checked);save();lprog()};
 $('reset').onclick=()=>{if(confirm(`«${cur().name}» пәнінің барлық белгісі өшеді. Өшіреміз бе?`)){all().forEach(c=>known.delete(c.id));save();list()}};
+$('text').addEventListener('click',e=>{const b=e.target.closest('.vars button,.sets button');if(!b)return;
+  const pk=picks(),set=b.dataset.set;if(set!==undefined)[0,2,3,4].forEach(i=>pk[i]=+set);else pk[b.dataset.j]=+b.dataset.i;
+  save();uni();$('text').querySelector(set!==undefined?`[data-set="${set}"]`:`[data-j="${b.dataset.j}"][data-i="${b.dataset.i}"]`).focus({preventScroll:true})});
 $('text').onclick=e=>{const b=e.target.closest('button.say');if(b){const x=decodeURIComponent(b.dataset.x);b.dataset.o=b.dataset.o?'':'1';b.innerHTML=b.dataset.o?x:mask(x)}};
 addEventListener('keydown',e=>{
   if(S.v!=='cards'||!queue.length||e.ctrlKey||e.metaKey||e.altKey||e.target.matches('select,input'))return;
